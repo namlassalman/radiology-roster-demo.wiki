@@ -14,7 +14,7 @@ rosters table and reads doctors, duties, approved leave and rules through the ta
 | Functional Design | Approved |
 | NFR Requirements | Approved |
 | NFR Design | Approved |
-| Infrastructure Design | In progress |
+| Infrastructure Design | Waiting for approval |
 | Code Generation | Not started |
 
 ## Landing conditions (need the integration lead)
@@ -25,6 +25,30 @@ rosters table and reads doctors, duties, approved leave and rules through the ta
    weeks", to `POST /roster/generate` (and to the late-leave follow-up).
 
 See the #TODO in [[Rules and Roster Generation]].
+
+## Infrastructure
+
+The roster Unit adds **no infrastructure**. It runs on the skeleton's Lambda (Node.js 22,
+arm64, 1024 MB; timeout 15 s today, 20 s once the lead changes it), writes the existing
+`rosters` table (on-demand, no index), reads the doctors, duties, leave and rules tables, and
+logs to `ApiLogs` (1 week). When it lands, `cdk diff` should show only the Lambda code changing
+(plus the timeout, if the lead ships it together).
+
+Monitoring is CloudWatch Logs Insights on `ApiLogs`: `roster run` lines (duration per trigger and
+weeks), cut-off warnings, and `roster regenerated after leave` lines with any skipped runs. No
+alarms or dashboards in the workshop.
+
+## Landing and deploy steps
+
+1. Build each layer, then its tests: repository, generator, publish/regenerate, coverage, router, `roster.js`.
+2. Landing checks: `npm test`, `npx tsc --noEmit`, `npx eslint .`.
+3. Scope check: only `src/features/roster/`, `test/roster/` and `web/features/roster.js` changed.
+4. Commit and `aidlc unit publish u6-roster`.
+5. The integration lead confirms both landing conditions are on `main`, then pins, reviews and lands it with a merge commit.
+6. The lead deploys with `npx cdk deploy --profile deploy`.
+7. Verify: `npm run smoke`; signed in as `coord1`, generate and publish the week of 2026-12-07 and see the expected grid with the one gap; time one 8-week Generate (under 10 s).
+
+Rollback: redeploy the previous `main` commit, then generate and publish again.
 
 ## Routes
 
