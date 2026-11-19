@@ -121,7 +121,7 @@ as expected. Local speed: about 0.1 s for 4 weeks and 8 weeks (targets 5 s and 1
 
 ## Follow-ups
 
-- **Built and approved: bugfix work `261119-roster-page-fixes`** (Salman). 4 regression tests; 26 pass in the fix's tests, 411 in the whole suite. Waiting to be committed and landed by Wafi, who also adds `name` to the C9 coverage hours row. Two UAT findings:
+- **Built and approved: bugfix work `261119-roster-page-fixes`** (Salman). 4 regression tests; 26 pass in the fix's tests, 411 in the whole suite. Pull request #6 (branch `roster-page-fixes`) is waiting for Wafi to review, merge and deploy; he also adds `name` to the C9 coverage hours row. Two UAT findings:
   1. the Coverage tab shows `chen.li` instead of "Dr Chen Li" for a doctor on no duty that week;
   2. an empty week shows an empty grid. It will say "No duties for this week." and link to the example week, 2026-12-07.
 
