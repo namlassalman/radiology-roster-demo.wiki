@@ -14,8 +14,8 @@ rosters table and reads doctors, duties, approved leave and rules through the ta
 | Functional Design | Approved |
 | NFR Requirements | Approved |
 | NFR Design | Approved |
-| Infrastructure Design | Waiting for approval |
-| Code Generation | Not started |
+| Infrastructure Design | Approved |
+| Code Generation | In progress |
 
 ## Landing conditions (need the integration lead)
 
@@ -44,7 +44,7 @@ alarms or dashboards in the workshop.
 2. Landing checks: `npm test`, `npx tsc --noEmit`, `npx eslint .`.
 3. Scope check: only `src/features/roster/`, `test/roster/` and `web/features/roster.js` changed.
 4. Commit and `aidlc unit publish u6-roster`.
-5. The integration lead confirms both landing conditions are on `main`, then pins, reviews and lands it with a merge commit.
+5. The integration lead pins and reviews it. **Before approving the merge gate**, the lead checks both landing conditions on `main` (`timeout: Duration.seconds(20)` in `infra/roster-stack.ts`, and the 409 in C9), and rejects the gate if either is missing; `aidlc unit land` does not check them. Then it lands with a merge commit, and the lead runs `npm test`, `npx tsc --noEmit` and `npx eslint .` on `main`.
 6. The lead deploys with `npx cdk deploy --profile deploy`.
 7. Verify: `npm run smoke`; signed in as `coord1`, generate and publish the week of 2026-12-07 and see the expected grid with the one gap; time one 8-week Generate (under 10 s).
 
