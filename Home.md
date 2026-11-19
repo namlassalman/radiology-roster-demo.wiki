@@ -9,6 +9,22 @@ duties.
 It is built by group 7 of the AI-DLC workshop. Each group member builds one feature, in
 parallel, after a shared walking skeleton.
 
+## Team and Unit status
+
+Who builds what comes from `unit_split.md` in the repository. Status as of 2026-11-19.
+
+| Unit | Owner | Role | Covers | Status |
+|---|---|---|---|---|
+| `u1-skeleton` Walking skeleton | Wafi | Delivery and architecture (integration lead) | Every shared file, the whole AWS stack, the page shell, seed and smoke scripts | ✅ Done, on `main` and deployed |
+| `u2-doctors` Doctors | Salman | Product | Add, edit, deactivate and activate doctors; list active doctors | 📦 Built and approved (38 tests pass); published for Wafi to land. See [[Doctors Unit]] |
+| `u3-duties` Duties | Wei Min | Quality | AM, PM and CALL duties by date and modality; cancel | 🔨 Claimed, in progress in Wei Min's clone |
+| `u4-leave` Leave | Kenneth | SecOps | Request, approve, reject and cancel leave | 🔨 Claimed, in progress in Kenneth's clone |
+| `u5-rules` Rules | Kelvin | Design | The six rule types, "can this doctor take this duty?", the rules panel | 🔨 Claimed, in progress in Kelvin's clone |
+| `u6-roster` Roster | Salman | Product | Generate, publish and regenerate the roster; gaps, coverage, the roster page | 🔨 Design approved; code plan waiting for approval. Lands only after the Lambda timeout is raised to 20 s. See [[Roster Unit]] |
+
+Nothing but the skeleton has landed on `main` yet. Status for Units built in other clones is
+updated when their owners report it or when they land. Details per Unit: [[Units and Delivery]].
+
 ## Who uses it
 
 | Role | Can do |
@@ -22,6 +38,7 @@ A user in neither group gets 403. A call with no sign-in token gets 401.
 
 - [[Architecture]]: how the app is put together on AWS, and the shared parts
 - [[Units and Delivery]]: the six Units, who builds what, and the order
+  - [[Doctors Unit]] and [[Roster Unit]]: design, code and landing details
 - [[API Reference]]: every `/api` route and who may call it
 - [[Rules and Roster Generation]]: the always-on checks, the six rule types, and how generation fills places
 - [[Getting Started]]: running and testing locally
