@@ -19,7 +19,7 @@ Every feature Unit depends only on the skeleton.
 | Unit | Status |
 |---|---|
 | `u1-skeleton` | Done: built, checked and approved |
-| `u2-doctors` | In design: Functional Design and NFR Requirements approved, NFR Design waiting for approval (see [[Doctors Unit]]) |
+| `u2-doctors` | In design: Functional Design, NFR Requirements and NFR Design approved; Infrastructure Design waiting for approval (see [[Doctors Unit]]) |
 | `u3-duties`, `u4-leave`, `u5-rules`, `u6-roster` | Claimed and worked in other clones; status not tracked here |
 
 ## Order (the Bolt plan)

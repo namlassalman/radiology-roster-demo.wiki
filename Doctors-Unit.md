@@ -12,9 +12,32 @@ table helpers.
 |---|---|
 | Functional Design | Approved |
 | NFR Requirements | Approved |
-| NFR Design | Waiting for approval |
-| Infrastructure Design | Not started |
+| NFR Design | Approved |
+| Infrastructure Design | Waiting for approval |
 | Code Generation | Not started |
+
+## Infrastructure
+
+The doctors Unit adds **no infrastructure**. It runs on the skeleton's Lambda (Node.js 22,
+arm64, 1024 MB, 15 s), the existing doctors table (on-demand, no index) and the `ApiLogs` log
+group (1 week). When it lands, `cdk diff` should show only the Lambda code changing.
+
+Monitoring is by CloudWatch Logs Insights on `ApiLogs`: doctors 5xx errors, call times, and an
+audit trail of `doctor.added`, `doctor.deactivated` and `doctor.activated` lines. There are no
+alarms or dashboards in the workshop.
+
+## Landing and deploy steps
+
+1. Build each layer, then its tests (repository, service, router).
+2. Landing checks: `npm test`, `npx tsc --noEmit`, `npx eslint .`.
+3. Scope check: only `src/features/doctors/` and `test/doctors/` changed.
+4. Commit and `aidlc unit publish u2-doctors`.
+5. The integration lead pins, reviews and lands it on `main` with a merge commit.
+6. The lead deploys with `npx cdk deploy --profile deploy`.
+7. Verify: `npm run smoke`, then signed in as `coord1`, `GET /api/doctors` lists the example doctors.
+
+Rollback: redeploy the previous `main` commit, or revert the merge commit and deploy. A wrong
+deactivation is undone with the activate route.
 
 Design documents: `aidlc/spaces/default/intents/261118-radiology-roster/construction/u2-doctors/`.
 
