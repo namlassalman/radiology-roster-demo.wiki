@@ -20,9 +20,9 @@ Who builds what comes from `unit_split.md` in the repository. Status as of 2026-
 | `u3-duties` Duties | Wei Min | Quality | AM, PM and CALL duties by date and modality; cancel | ✅ Landed on `main` (merge `837ce9b`). See [[Duties Unit]] |
 | `u4-leave` Leave | Kenneth | SecOps | Request, approve, reject and cancel leave | 📦 Published to its claim branch; waiting for Wafi to land. See [[Leave Unit]] |
 | `u5-rules` Rules | Kelvin | Design | The six rule types, "can this doctor take this duty?", the rules panel | ✅ Landed on `main` (merge `291e173`) |
-| `u6-roster` Roster | Salman | Product | Generate, publish and regenerate the roster; gaps, coverage, the roster page | 📦 Approved (83 tests pass) and published (`ce6c7d4`); waiting for Wafi to land. Lands only after the Lambda timeout is 20 s and contract C9 has the roster's 409 entries. See [[Roster Unit]] |
+| `u6-roster` Roster | Salman | Product | Generate, publish and regenerate the roster; gaps, coverage, the roster page | ✅ Landed on `main` (merge `1e79abc`). ⚠️ Its landing conditions are not on `main` yet: the Lambda timeout is still 15 s and C9 lacks the roster entries. See [[Roster Unit]] |
 
-On `main` now: the skeleton, doctors, duties and rules. Still to land: leave and roster.
+On `main` now: the skeleton, doctors, duties, rules and roster. Still to land: leave.
 Deploys after each landing are the lead's; check with Wafi before testing a newly landed Unit
 on the demo site. Status was checked against GitHub on 2026-11-19. Details per Unit:
 [[Units and Delivery]]. Manual testing: [[Demo Test Plan]].

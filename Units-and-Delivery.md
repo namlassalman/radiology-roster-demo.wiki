@@ -23,7 +23,7 @@ Every feature Unit depends only on the skeleton.
 | `u3-duties` (Wei Min) | Landed on `main` (merge `837ce9b`) (see [[Duties Unit]]) |
 | `u5-rules` (Kelvin) | Landed on `main` (merge `291e173`) |
 | `u4-leave` (Kenneth) | Published; waiting for the integration lead to land (see [[Leave Unit]]) |
-| `u6-roster` (Salman) | Published (`ce6c7d4`); waiting for the lead to pin and land. Lands only after the 20 s Lambda timeout and the C9 roster entries are on `main` (see [[Roster Unit]]) |
+| `u6-roster` (Salman) | Landed on `main` (merge `1e79abc`). The 20 s Lambda timeout and the C9 roster entries are still to do on `main` (see [[Roster Unit]]) |
 
 ## Order (the Bolt plan)
 

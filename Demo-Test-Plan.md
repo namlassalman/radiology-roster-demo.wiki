@@ -17,21 +17,25 @@ A step whose Unit has not landed yet is skipped and marked "not landed".
 
 ## Who signs in as whom
 
+Wafi, the integration lead, deploys and seeds but does not run the page tests.
+
 | Person | Test user | Role | Why this user |
 |---|---|---|---|
-| Wafi (integration lead) | `coord1` | coordinator | Runs Generate and Publish and the coordinator checks, and approves the leave in the late-leave test |
-| Salman (doctors, roster) | `ben.ochieng` | doctor | The doctor with the most duties, and the suggested doctor for the gap |
+| Kelvin (rules) | `coord1` | coordinator | Runs Generate and Publish, the coordinator checks and the rules panel, and approves the leave in the late-leave test |
+| Salman (doctors, roster) | `ben.ochieng`, then `asha.rao` | doctor | Ben is the doctor with the most duties and the suggested doctor for the gap; then Asha, the consultant on the two consultant-needed duties |
 | Kenneth (leave) | `dana.novak` | doctor | Requests the late leave that triggers regeneration |
 | Wei Min (duties) | `chen.li` | doctor | Already on approved leave for the whole week |
-| Kelvin (rules) | `asha.rao` | doctor | Consultant, on the two consultant-needed duties |
+
+Salman signs out of `ben.ochieng` before signing in as `asha.rao`, or uses a private browser
+window for the second user.
 
 ## Order
 
 The coordinator goes first (steps C1-C4), because doctors only see a roster once it is
-published. Everyone then does their doctor steps. Last, Kenneth and Wafi do the late-leave
+published. Everyone then does their doctor steps. Last, Kenneth and Kelvin do the late-leave
 test together (L1-L3).
 
-## coord1: Wafi
+## coord1: Kelvin
 
 **C1. Sign in** (skeleton)
 - [ ] Open the site and sign in as `coord1`. The header shows `coord1 (Coordinator)`.
@@ -59,11 +63,12 @@ test together (L1-L3).
 - [ ] Press **Publish**. The dialog names 2026-12-07 to 2026-12-13 and the 12-hour lock.
 - [ ] Confirm. The status reads PUBLISHED. Tell the group the week is published.
 
-**C5. Rules panel** (rules; skip until it lands)
+**C5. Rules panel** (rules)
 - [ ] Switch "rest after call" off and press "Generate with these rules". Ben now fills 12-08 AM XR.
 - [ ] Switch it back on, generate and publish again, so the doctors see the expected week.
+- [ ] While you are here, check the panel against the readability #TODO in [[Rules and Roster Generation]].
 
-## ben.ochieng: Salman
+## ben.ochieng, then asha.rao: Salman
 
 **B1. Sign in** (skeleton)
 - [ ] Sign in as `ben.ochieng`. The header shows `ben.ochieng (Doctor)`.
@@ -76,7 +81,15 @@ test together (L1-L3).
 - [ ] Tick "Only my duties". Only your three places are shown.
 
 **B3. Not allowed** (roster, doctors, duties)
-- [ ] Ask the lead to try `/api/roster/generate` with your sign-in, or try any coordinator action you can reach. The answer is 403.
+- [ ] Try a coordinator action you can reach, or ask Kelvin to call `/api/roster/generate` with your sign-in. The answer is 403.
+
+**A1. Sign in and roster as `asha.rao`** (skeleton, roster)
+- [ ] Sign out, then sign in as `asha.rao`. There are no coordinator controls.
+- [ ] After C4, your places 12-07 AM CT and 12-08 AM MRI are bold with "(you)".
+
+**A2. Doctors list** (doctors)
+- [ ] The active doctors list shows Rao, Ochieng, Li and Novak.
+- [ ] Trying to add or edit a doctor gives 403.
 
 ## dana.novak: Kenneth
 
@@ -98,21 +111,11 @@ test together (L1-L3).
 - [ ] Request leave for 2026-12-14 to 2026-12-16 with reason "course". It shows as pending.
 - [ ] Cancel it. It is gone from the pending list.
 
-## asha.rao: Kelvin
-
-**A1. Sign in and roster** (skeleton, roster)
-- [ ] Sign in as `asha.rao`. There are no coordinator controls.
-- [ ] After C4, your places 12-07 AM CT and 12-08 AM MRI are bold with "(you)".
-
-**A2. Doctors list** (doctors)
-- [ ] The active doctors list shows Rao, Ochieng, Li and Novak.
-- [ ] Trying to add or edit a doctor gives 403.
-
-## Late leave, together: Kenneth and Wafi (leave, roster)
+## Late leave, together: Kenneth and Kelvin (leave, roster)
 
 **L1. Request.** Kenneth's leave request from D2 is pending.
 
-**L2. Approve.** Wafi, as `coord1`, approves Novak's leave for 2026-12-08.
+**L2. Approve.** Kelvin, as `coord1`, approves Novak's leave for 2026-12-08.
 - [ ] Approval more than 12 hours before 08:00 on 12-08 (Singapore time), which is the normal case before the demo date: the week is regenerated and republished on its own. Novak is no longer on 12-08 AM US, and the place is either refilled or shown as unfilled.
 - [ ] Approval within 12 hours of that duty: the duty keeps Novak, and the Coverage tab shows the clash.
 
@@ -120,6 +123,6 @@ test together (L1-L3).
 
 ## Recording results
 
-Tick the boxes on a copy of this page in your notes, then tell the lead about any step that
-fails: the step id (for example C2), what you saw, and a screenshot. The lead files fixes
+Tick the boxes on a copy of this page in your notes, then tell Wafi (the lead) about any step
+that fails: the step id (for example C2), what you saw, and a screenshot. Wafi files fixes
 against the Unit named in the step heading.

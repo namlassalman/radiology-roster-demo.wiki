@@ -18,8 +18,8 @@ rosters table and reads doctors, duties, approved leave and rules through the ta
 | Code Generation | Approved (83 tests pass) |
 | Unit landing checks | Passed: 83 roster tests (~3 s), full suite 206 (~9 s), `tsc`, ESLint, Prettier |
 | Commit and publish | Done: commit `56fdc02`, published as candidate `ce6c7d4` (generation 1) on `claim/e52f7496/u6-roster` |
-| Pin, gate and land | Next, by the integration lead (check both landing conditions first) |
-| Build and Test (whole project) | After the lead lands the Unit on `main` |
+| Pin, gate and land | Done: landed on `main` (merge `1e79abc`) |
+| Build and Test (whole project) | Next, on `main` |
 
 ## Landing conditions (need the integration lead)
 
@@ -29,7 +29,11 @@ rosters table and reads doctors, duties, approved leave and rules through the ta
    weeks", to `POST /roster/generate` (and to the late-leave follow-up), and add the optional
    `now` field (tests only) and the 400 response to `POST /roster/publish`.
 
-Checked on GitHub on 2026-11-19: neither is on `main` yet (the timeout is still 15 s).
+⚠️ **The Unit landed before these were done.** Checked on GitHub on 2026-11-19: neither is on `main`
+yet, and the timeout is still 15 s, the same as the soft cut-off. The example week generates in
+about 0.1 s, so the demo is not affected. A very slow run, though, would be stopped by Lambda
+and get a gateway error instead of the "generate fewer weeks" message. Wafi: please raise the
+timeout and update C9 before or with the next deploy.
 
 See the #TODO in [[Rules and Roster Generation]].
 
