@@ -15,7 +15,7 @@ rosters table and reads doctors, duties, approved leave and rules through the ta
 | NFR Requirements | Approved |
 | NFR Design | Approved |
 | Infrastructure Design | Approved |
-| Code Generation | Code plan waiting for approval |
+| Code Generation | Code built, 83 tests pass; under review, then waiting for approval |
 
 ## Landing conditions (need the integration lead)
 
@@ -84,10 +84,28 @@ Doctors never see drafts, suggested doctors or broken soft rules.
 - Logs: one `roster run` line per run, a warning at the cut-off, one line after late-leave
   regeneration; no names or reasons in logs.
 
-## Known open review points
+## Code
 
-- Publishing merges published and draft doctors without re-checking them (Functional Design
-  review R-02), and which run a published week records is not yet stated (R-01).
-- The `leave.approved` payload check should ignore unknown fields (NFR Design review R-01).
+| File | What it does |
+|---|---|
+| `src/features/roster/schemas.ts` | request and event schemas, `RunTooLongError` (409) |
+| `src/features/roster/repository.ts` | roster weeks and read-only loaders, table helpers only |
+| `src/features/roster/deadline.ts` | the 15 s soft cut-off |
+| `src/features/roster/generator.ts` | pure, deterministic generator: fill order, gaps, suggestions, locked duties |
+| `src/features/roster/service.ts` | generate, publish (lock merge + re-check), late-leave regeneration, reads, coverage, logs |
+| `src/features/roster/router.ts` | the five routes and the `leave.approved` subscription |
+| `web/features/roster.js` | the roster page part, including the Gaps and Coverage tabs it adds itself |
+
+Tests: `npx vitest run test/roster`, with 83 tests in 8 files, all passing. The whole suite
+(`npm test`, 206 tests), `tsc --noEmit` and ESLint also pass. The example week comes out exactly
+as expected. Local speed: about 0.1 s for 4 weeks and 8 weeks (targets 5 s and 10 s).
+
+## Review points closed in the build
+
+- Publishing re-checks every place taken from the draft; one that fails becomes a gap
+  ("Changed by the 12-hour lock; generate again").
+- A published week records the run it was published with, so late leave never publishes
+  weeks the coordinator did not publish.
+- The `leave.approved` payload check ignores unknown fields; `/roster/mine` is limited to 8 weeks.
 
 Design documents: `aidlc/spaces/default/intents/261118-radiology-roster/construction/u6-roster/`.
