@@ -60,16 +60,25 @@ same roster.
 1. After every placement, recount the allowed doctors for each open place.
 2. Fill the place with the fewest allowed doctors first. Ties: duty start date and time, then duty id.
 3. For that place pick the doctor with the fewest broken soft rules, then the fewest duties that calendar month, then the lowest id.
-4. A place no allowed doctor can fill becomes a **gap**, with its reason and a **suggested doctor**: one who passes every always-on check and breaks the fewest hard rules. A suggestion is shown to the coordinator only and never counts as a placement.
+4. When no open place has an allowed doctor left, every remaining place becomes a **gap**, with its reason and a **suggested doctor**: one who passes every always-on check and breaks the fewest hard rules. A suggestion is shown to the coordinator only and never counts as a placement.
+
+A gap's reason names the doctor rather than using a pronoun, for example: "Dr Ben Ochieng is
+the only XR-trained doctor free; rest after call (hard) blocks Dr Ben Ochieng". When no
+trained doctor passes the always-on checks: "No XR-trained doctor is free on 2026-12-08 AM"
+(or "No consultant trained in MRI is free on ..." when the duty needs a consultant).
 
 It must finish in under 5 seconds for 20 doctors and 100 duties.
 
 ## Publishing and the 12-hour lock
 
-Publishing replaces what everyone sees for those weeks. Duties starting within 12 hours of
-"now" are **locked**: their published doctors never change through generating, publishing or
-automatic regeneration.
+Publishing replaces what everyone sees for those weeks and removes their drafts. Duties
+starting within 12 hours of "now" are **locked**: their published doctors never change through
+generating, publishing or automatic regeneration. An empty place on a locked duty may still be
+filled if a doctor is allowed.
 
-When leave is approved for a doctor in a published period, that period is regenerated and
-republished automatically. If the doctor is on a locked duty, the place stays as published and
-shows on the coverage report as a clash.
+The roster page's Generate and Publish act on the shown week by default; a Weeks selector
+(1-8) beside the buttons covers more.
+
+When leave is approved for a doctor in a published period, the whole published run those weeks
+came from is regenerated and republished automatically. If the doctor is on a locked duty, the
+place stays as published and shows on the coverage report as a clash.

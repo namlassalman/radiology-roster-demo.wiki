@@ -64,8 +64,8 @@ and a 403 for a doctor who passes `?all=true`.
 
 | Method and path | Who | Notes |
 |---|---|---|
-| `POST /roster/generate` | coord | `{weekStart (Monday), weeks: 1-8, now? (tests only)}` returns draft weeks |
-| `POST /roster/publish` | coord | `{weekStart, weeks}`. Locked duties keep their published doctors. 409 with no draft |
+| `POST /roster/generate` | coord | `{weekStart (Monday), weeks: 1-8 (default 4), now? (tests only)}` returns draft weeks. The roster page sends the value of its Weeks selector (1-8, default 1) |
+| `POST /roster/publish` | coord | `{weekStart, weeks}`. Locked duties keep their published doctors; an empty place on a locked duty may take the draft's doctor. Removes those weeks' drafts. 409 if any week has no draft |
 | `GET /roster/weeks/{weekStart}` | any | `?version=published` (default) or `draft` (coord only) |
 | `GET /roster/mine?from&to` | any | The caller's published placements |
 | `GET /roster/weeks/{weekStart}/coverage` | coord | Gaps with reasons and suggestions, broken soft rules, locked-duty clashes, hours per doctor |
@@ -75,5 +75,6 @@ Doctors never see drafts or suggested doctors.
 ## In-process event
 
 `leave.approved` `{leaveId, doctorId, startDate, endDate, approvedBy, at}`: published by leave
-after an approval, consumed by roster to regenerate and republish the affected published weeks.
+after an approval, consumed by roster to regenerate and republish the whole published run (every week it was
+published with) that the leave dates touch.
 A failing subscriber never fails the approval; the result comes back in `followUps`.
