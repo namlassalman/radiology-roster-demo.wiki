@@ -1,3 +1,17 @@
+## Pages in this wiki
+
+- [[Architecture]]: how the app is put together on AWS, and the shared parts
+- [[Units and Delivery]]: the six Units, who builds what, and the order
+  - [[Doctors Unit]], [[Duties Unit]], [[Leave Unit]] and [[Roster Unit]]: design, code, review and landing details
+- [[API Reference]]: every `/api` route and who may call it
+- [[Rules and Roster Generation]]: the always-on checks, the six rule types, and how generation fills places
+- [[Getting Started]]: running and testing locally
+- [[Deployment]]: how the integration lead deploys, seeds and checks the stack
+- [[Team Practices]]: branching, landing checks, testing and code style
+- [[Example Data]]: the demo week and the roster it must produce
+- [[Demo Test Plan]]: who tests as which user, and the manual test steps on the demo site
+- [[Retrospective]]: what went well and what would be even better, per team member
+
 # Radiology Roster
 
 A small web application that replaces the radiology department's spreadsheet duty roster.
@@ -35,18 +49,6 @@ on the demo site. Status was checked against GitHub on 2026-11-19. Details per U
 | **Doctor** (Cognito group `doctor`) | Request and cancel their own leave, see their own duties, the published roster, the active doctors and approved leave |
 
 A user in neither group gets 403. A call with no sign-in token gets 401.
-
-## Pages in this wiki
-
-- [[Architecture]]: how the app is put together on AWS, and the shared parts
-- [[Units and Delivery]]: the six Units, who builds what, and the order
-  - [[Doctors Unit]], [[Duties Unit]], [[Leave Unit]] and [[Roster Unit]]: design, code, review and landing details
-- [[API Reference]]: every `/api` route and who may call it
-- [[Rules and Roster Generation]]: the always-on checks, the six rule types, and how generation fills places
-- [[Getting Started]]: running and testing locally
-- [[Deployment]]: how the integration lead deploys, seeds and checks the stack
-- [[Team Practices]]: branching, landing checks, testing and code style
-- [[Example Data]]: the demo week and the roster it must produce
 
 ## Where the detail lives
 
