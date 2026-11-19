@@ -14,22 +14,26 @@ table helpers.
 | NFR Requirements | Approved |
 | NFR Design | Approved |
 | Infrastructure Design | Approved |
-| Code Generation | Code plan waiting for approval |
+| Code Generation | Built and reviewed; waiting for approval |
 
-## Code plan
+## Code
 
-The build adds new files only, in `src/features/doctors/` and `test/doctors/`, in test-after
-order: each layer is built, then its tests written and run, before the next.
+Built in test-after order (each layer, then its tests). New files only, in
+`src/features/doctors/` and `test/doctors/`; no shared file changed.
 
 | Layer | File | Tests |
 |---|---|---|
 | Data model | `src/features/doctors/schemas.ts` (zod schemas, the `DoctorId` format) | through the router tests |
-| Repository | `src/features/doctors/repository.ts` | `test/doctors/repository.test.ts` (about 4) |
-| Service | `src/features/doctors/service.ts` | `test/doctors/service.test.ts` (about 9, including the log line) |
-| Router | `src/features/doctors/router.ts` (replaces the placeholder) | `test/doctors/router.test.ts` (about 13, Supertest) |
+| Repository | `src/features/doctors/repository.ts` | `test/doctors/repository.test.ts` (5) |
+| Service | `src/features/doctors/service.ts` | `test/doctors/service.test.ts` (13, including the log line) |
+| Router | `src/features/doctors/router.ts` (replaces the placeholder) | `test/doctors/router.test.ts` (20, Supertest) |
 
-Run this Unit's tests with `npx vitest run test/doctors`. Settled in the plan: the path id is
-checked in the router (404 on a bad id), and unknown query keys on the list get 400.
+Results: `npx vitest run test/doctors` 38 passed; whole suite `npm test` 161 passed;
+`tsc --noEmit`, ESLint and Prettier clean. The path id is checked in the router (404 on a bad
+id), and unknown query keys on the list get 400.
+
+Before landing, the integration lead needs to add the activate route and the `GET /doctors`
+400 and 403 responses to contract C5.
 
 ## Infrastructure
 
