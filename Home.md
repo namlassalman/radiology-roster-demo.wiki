@@ -20,7 +20,7 @@ Who builds what comes from `unit_split.md` in the repository. Status as of 2026-
 | `u3-duties` Duties | Wei Min | Quality | AM, PM and CALL duties by date and modality; cancel | 📦 Committed and published to its claim branch (`c22087e`); waiting for Wafi to land |
 | `u4-leave` Leave | Kenneth | SecOps | Request, approve, reject and cancel leave | 📦 Committed and published to its claim branch (`cb5f59e`); waiting for Wafi to land |
 | `u5-rules` Rules | Kelvin | Design | The six rule types, "can this doctor take this duty?", the rules panel | 🔨 Claimed, in progress in Kelvin's clone |
-| `u6-roster` Roster | Salman | Product | Generate, publish and regenerate the roster; gaps, coverage, the roster page | 🔨 Design approved; code plan waiting for approval. Lands only after the Lambda timeout is raised to 20 s. See [[Roster Unit]] |
+| `u6-roster` Roster | Salman | Product | Generate, publish and regenerate the roster; gaps, coverage, the roster page | 🔨 Code built (83 tests pass), under review, then waiting for approval. Lands only after the Lambda timeout is raised to 20 s. See [[Roster Unit]] |
 
 Nothing but the skeleton has landed on `main` yet. Status for Units built in other clones is
 updated when their owners report it or when they land. Details per Unit: [[Units and Delivery]].
