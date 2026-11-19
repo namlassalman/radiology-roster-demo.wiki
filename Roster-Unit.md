@@ -115,4 +115,13 @@ as expected. Local speed: about 0.1 s for 4 weeks and 8 weeks (targets 5 s and 1
   weeks the coordinator did not publish.
 - The `leave.approved` payload check ignores unknown fields; `/roster/mine` is limited to 8 weeks.
 
+## Follow-ups
+
+- **Rule wording (after the rules panel rewording is agreed):** use the same plain rule sentences
+  in gap reasons and the Coverage tab, for example "no morning duty after a night on call"
+  instead of "rest after call (hard)". The example-week test's expected gap reason changes with
+  it. See the #TODO in [[Rules and Roster Generation]].
+- **Gap reasons for doctors** (code review R-01): the API still returns gap reasons to doctors,
+  who don't see them on the page. Decide whether to blank them for doctors.
+
 Design documents: `aidlc/spaces/default/intents/261118-radiology-roster/construction/u6-roster/`.

@@ -42,6 +42,55 @@ A rule is refused (400) when its settings are invalid, for example a modality th
 is not trained for. Two enabled hard "only" modality rules for the same doctor with no common
 modality contradict each other (409).
 
+## #TODO (Kelvin): make the rules panel easier to read
+
+Reviewed on 2026-11-19 against `main` (merge `291e173`). With the example data, the Rules tab
+shows each rule as a checkbox and three unstyled pieces of text with nothing between them:
+
+```text
+[x] Rest after callHARDNo AM duty the morning after a CALL
+[x] Modality assignmentSOFTPrefer residents on XR
+[x] Duty limitHARDAt most 1 CALL per doctor per week
+```
+
+**Problems**
+
+1. **The text runs together.** The type name, the strength and the description are separate `<span>`s with no space or separator, and `web/styles.css` has no `rules-*` styles.
+2. **HARD and SOFT are not explained.** A coordinator has to know that hard means "never broken" and soft means "followed when possible".
+3. **Shorthand and system names.** AM, CALL and XR are codes, and "Modality assignment" and "Duty limit" are internal rule-type names. Each row says the same thing twice, in jargon.
+4. **The switch has no "On"/"Off" word** next to it.
+5. **Rules that name doctors would show usernames** ("asha.rao reports CT only"), not names, and "reports" is radiology shorthand.
+
+**Suggested wording**: one plain sentence per rule, with the strength in words:
+
+| Rule | Now | Suggested |
+|---|---|---|
+| `rest_after_call` | Rest after call · HARD · No AM duty the morning after a CALL | **No morning duty after a night on call.** *Always applied.* |
+| `modality_assignment`, `preferOn` | Modality assignment · SOFT · Prefer residents on XR | **Give X-ray (XR) duties to residents where possible.** *Followed when possible.* |
+| `duty_limit` | Duty limit · HARD · At most 1 CALL per doctor per week | **No more than 1 on-call night per doctor each week.** *Always applied.* |
+| `modality_assignment`, `only` | Dr X reports CT only | **Dr Asha Rao only works CT duties.** (doctor's name, not id) |
+| `weekly_hours` | Stay within each doctor's maximum hours per week | **Keep each doctor within their weekly hours.** |
+| `consultant_cover` | Every CT duty has at least one consultant | **Every CT duty has a consultant on it.** |
+| `fair_share` | Spread CALL duties evenly across doctors | **Share on-call nights evenly between doctors.** |
+
+Modality names for the sentences: CT, MRI, ultrasound (US), X-ray (XR). Duty names: morning
+(AM), afternoon (PM), on-call night (CALL).
+
+**Where the changes go** (the rules Unit's own files, no shared file):
+
+- `describeRule` in `src/features/rules/service.ts`: the new sentences, with doctors' names looked up from the doctors table.
+- `web/features/rules.js`:
+  - show the sentence as the main text and the strength as "Always applied" or "Followed when possible";
+  - add an "On"/"Off" label to the switch;
+  - show the type as a small tag, or drop it;
+  - put spacing or separators between the parts, for example with inline styles or a `<small>` tag, so `web/styles.css` does not need changing.
+- `test/rules/`: update the description and panel tests to the new text.
+
+**Follow-up in the roster Unit (Salman):** the roster's gap reasons and Coverage tab use the
+same rule-type labels ("rest after call (hard)"). Once the wording above is agreed, the roster
+switches to it so both screens say the same thing. Because the roster's example-week test
+checks the exact gap reason, that test changes with it.
+
 ## `checkPlacement`
 
 One pure function in `src/shared/rules.ts`, used by both the rules Unit ("can this doctor take
