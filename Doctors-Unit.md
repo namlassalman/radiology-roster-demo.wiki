@@ -14,7 +14,8 @@ table helpers.
 | NFR Requirements | Approved |
 | NFR Design | Approved |
 | Infrastructure Design | Approved |
-| Code Generation | Approved and published to `claim/e52f7496/u2-doctors`; waiting for the lead to land it |
+| Code Generation | Approved and published |
+| Landed | On `main` (merge `6208d62`, candidate `6606690` with the temp-converter log reverted to main's copy) |
 
 ## Code
 

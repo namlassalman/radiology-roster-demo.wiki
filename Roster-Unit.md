@@ -26,7 +26,10 @@ rosters table and reads doctors, duties, approved leave and rules through the ta
 1. **Lambda timeout 15 s -> 20 s** in `infra/roster-stack.ts`, so a run stopped at the 15-second
    soft cut-off still answers cleanly. The roster Unit does not land until this is on `main`.
 2. **Contract C9:** add 409 `conflict`, "Generation took longer than 15 seconds; generate fewer
-   weeks", to `POST /roster/generate` (and to the late-leave follow-up).
+   weeks", to `POST /roster/generate` (and to the late-leave follow-up), and add the optional
+   `now` field (tests only) and the 400 response to `POST /roster/publish`.
+
+Checked on GitHub on 2026-11-19: neither is on `main` yet (the timeout is still 15 s).
 
 See the #TODO in [[Rules and Roster Generation]].
 

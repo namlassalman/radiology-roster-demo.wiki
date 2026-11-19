@@ -11,7 +11,8 @@ table helpers.
 | Step | Status |
 |---|---|
 | Design and code | Done in Wei Min's clone |
-| Published | Yes, waiting for Wafi to pin, review and land it |
+| Published | Yes |
+| Landed | On `main` (merge `837ce9b`) |
 | On `main` | Not yet |
 
 ## Routes (contract C6)

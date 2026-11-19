@@ -19,10 +19,11 @@ Every feature Unit depends only on the skeleton.
 | Unit | Status |
 |---|---|
 | `u1-skeleton` | Done: built, checked and approved |
-| `u2-doctors` | Published (38 tests pass); waiting for the integration lead to pin, review and land it (see [[Doctors Unit]]) |
-| `u6-roster` | Published, waiting for the lead to pin and land; lands only after the lead's 20 s Lambda timeout (see [[Roster Unit]]) |
-| `u3-duties` (Wei Min), `u4-leave` (Kenneth) | Committed and published; waiting for the integration lead to land (see [[Duties Unit]], [[Leave Unit]]) |
-| `u5-rules` (Kelvin) | Claimed and in progress in his own clone; nothing published yet |
+| `u2-doctors` (Salman) | Landed on `main` (merge `6208d62`) (see [[Doctors Unit]]) |
+| `u3-duties` (Wei Min) | Landed on `main` (merge `837ce9b`) (see [[Duties Unit]]) |
+| `u5-rules` (Kelvin) | Landed on `main` (merge `291e173`) |
+| `u4-leave` (Kenneth) | Published; waiting for the integration lead to land (see [[Leave Unit]]) |
+| `u6-roster` (Salman) | Published (`ce6c7d4`); waiting for the lead to pin and land. Lands only after the 20 s Lambda timeout and the C9 roster entries are on `main` (see [[Roster Unit]]) |
 
 ## Order (the Bolt plan)
 
