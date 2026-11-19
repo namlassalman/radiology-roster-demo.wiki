@@ -13,7 +13,7 @@ got what wrong.
 | Name | What Went Well | Even Better If |
 |---|---|---|
 | Wafi (Delivery and architecture, integration lead) | | |
-| Salman (Product) | | |
+| Salman (Product) | 1. Colocation of team was immensely helpful for rapid prototypoing.<br>2. The structure of the project was good and the wiki really helped with communication. | 1. Claude didn't burn so many tokens on basic tasks.<br>2. We were able to spin up a prototype earlier on day 1, just the inception and roster generation took many hours of Claude doing "something" in the background. |
 | Wei Min (Quality) | | |
 | Kenneth (SecOps) | | |
 | Kelvin (Design) | | |
