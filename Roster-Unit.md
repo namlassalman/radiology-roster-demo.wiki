@@ -15,7 +15,8 @@ rosters table and reads doctors, duties, approved leave and rules through the ta
 | NFR Requirements | Approved |
 | NFR Design | Approved |
 | Infrastructure Design | Approved |
-| Code Generation | Code built, 83 tests pass; reviewed (ready, 4 minor points); waiting for approval |
+| Code Generation | Approved (83 tests pass) |
+| Build and Test | In progress |
 
 ## Landing conditions (need the integration lead)
 
