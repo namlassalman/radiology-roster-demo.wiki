@@ -121,11 +121,11 @@ as expected. Local speed: about 0.1 s for 4 weeks and 8 weeks (targets 5 s and 1
 
 ## Follow-ups
 
-- **In progress: bugfix work `261119-roster-page-fixes`** (Salman). Two UAT findings:
+- **Built and approved: bugfix work `261119-roster-page-fixes`** (Salman). 4 regression tests; 26 pass in the fix's tests, 411 in the whole suite. Waiting to be committed and landed by Wafi, who also adds `name` to the C9 coverage hours row. Two UAT findings:
   1. the Coverage tab shows `chen.li` instead of "Dr Chen Li" for a doctor on no duty that week;
   2. an empty week shows an empty grid. It will say "No duties for this week." and link to the example week, 2026-12-07.
 
-  Requirements written; code plan next. Lands through the usual flow.
+  The fix changes only the roster's own files.
 - **Done on `main`:** the Lambda timeout is 20 s and C9 has the roster's 409 entries (`2fb4164`, issue #3). The grid layout is covered by Wei Min's restyle.
 - **Rule wording (after the rules panel rewording is agreed, issue #5):** use the same plain rule sentences
   in gap reasons and the Coverage tab, for example "no morning duty after a night on call"
