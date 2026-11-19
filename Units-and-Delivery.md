@@ -20,7 +20,7 @@ Every feature Unit depends only on the skeleton.
 |---|---|
 | `u1-skeleton` | Done: built, checked and approved |
 | `u2-doctors` | Published (38 tests pass); waiting for the integration lead to pin, review and land it (see [[Doctors Unit]]) |
-| `u6-roster` | Code built, 83 tests pass, under review; lands only after the lead's 20 s Lambda timeout (see [[Roster Unit]]) |
+| `u6-roster` | Code built and reviewed, waiting for approval; lands only after the lead's 20 s Lambda timeout (see [[Roster Unit]]) |
 | `u3-duties` (Wei Min), `u4-leave` (Kenneth) | Committed and published; waiting for the integration lead to land (see [[Duties Unit]], [[Leave Unit]]) |
 | `u5-rules` (Kelvin) | Claimed and in progress in his own clone; nothing published yet |
 
