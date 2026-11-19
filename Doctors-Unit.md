@@ -13,8 +13,23 @@ table helpers.
 | Functional Design | Approved |
 | NFR Requirements | Approved |
 | NFR Design | Approved |
-| Infrastructure Design | Waiting for approval |
-| Code Generation | Not started |
+| Infrastructure Design | Approved |
+| Code Generation | Code plan waiting for approval |
+
+## Code plan
+
+The build adds new files only, in `src/features/doctors/` and `test/doctors/`, in test-after
+order: each layer is built, then its tests written and run, before the next.
+
+| Layer | File | Tests |
+|---|---|---|
+| Data model | `src/features/doctors/schemas.ts` (zod schemas, the `DoctorId` format) | through the router tests |
+| Repository | `src/features/doctors/repository.ts` | `test/doctors/repository.test.ts` (about 4) |
+| Service | `src/features/doctors/service.ts` | `test/doctors/service.test.ts` (about 9, including the log line) |
+| Router | `src/features/doctors/router.ts` (replaces the placeholder) | `test/doctors/router.test.ts` (about 13, Supertest) |
+
+Run this Unit's tests with `npx vitest run test/doctors`. Settled in the plan: the path id is
+checked in the router (404 on a bad id), and unknown query keys on the list get 400.
 
 ## Infrastructure
 
