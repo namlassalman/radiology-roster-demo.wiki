@@ -12,7 +12,8 @@ to check the requester is an active doctor.
 | Step | Status |
 |---|---|
 | Design and code | Done in Kenneth's clone |
-| Published | Yes, waiting for Wafi to pin, review and land it |
+| Published | Yes |
+| Landed | On `main` (merge `7bc8811`) |
 | On `main` | Not yet |
 
 ## Routes (contract C7)

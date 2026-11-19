@@ -18,11 +18,11 @@ Who builds what comes from `unit_split.md` in the repository. Status as of 2026-
 | `u1-skeleton` Walking skeleton | Wafi | Delivery and architecture (integration lead) | Every shared file, the whole AWS stack, the page shell, seed and smoke scripts | ✅ Done, on `main` and deployed |
 | `u2-doctors` Doctors | Salman | Product | Add, edit, deactivate and activate doctors; list active doctors | ✅ Landed on `main` (merge `6208d62`). See [[Doctors Unit]] |
 | `u3-duties` Duties | Wei Min | Quality | AM, PM and CALL duties by date and modality; cancel | ✅ Landed on `main` (merge `837ce9b`). See [[Duties Unit]] |
-| `u4-leave` Leave | Kenneth | SecOps | Request, approve, reject and cancel leave | 📦 Published to its claim branch; waiting for Wafi to land. See [[Leave Unit]] |
+| `u4-leave` Leave | Kenneth | SecOps | Request, approve, reject and cancel leave | ✅ Landed on `main` (merge `7bc8811`). See [[Leave Unit]] |
 | `u5-rules` Rules | Kelvin | Design | The six rule types, "can this doctor take this duty?", the rules panel | ✅ Landed on `main` (merge `291e173`) |
 | `u6-roster` Roster | Salman | Product | Generate, publish and regenerate the roster; gaps, coverage, the roster page | ✅ Landed on `main` (merge `1e79abc`). ⚠️ Its landing conditions are not on `main` yet: the Lambda timeout is still 15 s and C9 lacks the roster entries. See [[Roster Unit]] |
 
-On `main` now: the skeleton, doctors, duties, rules and roster. Still to land: leave.
+On `main` now: all six Units. Wafi also styled the roster grid and rules panel (`9a59f92`).
 Deploys after each landing are the lead's; check with Wafi before testing a newly landed Unit
 on the demo site. Status was checked against GitHub on 2026-11-19. Details per Unit:
 [[Units and Delivery]]. Manual testing: [[Demo Test Plan]].
