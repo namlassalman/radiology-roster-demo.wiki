@@ -67,7 +67,15 @@ the only XR-trained doctor free; rest after call (hard) blocks Dr Ben Ochieng". 
 trained doctor passes the always-on checks: "No XR-trained doctor is free on 2026-12-08 AM"
 (or "No consultant trained in MRI is free on ..." when the duty needs a consultant).
 
-It must finish in under 5 seconds for 20 doctors and 100 duties.
+It must finish in under 5 seconds for 20 doctors and 100 duties, and in under 10 seconds for
+an 8-week run (20 doctors, about 200 duties). A run that reaches 15 seconds is stopped: nothing
+is written, and the coordinator is asked to generate fewer weeks.
+
+> **#TODO (dev lead):** raise the Lambda timeout in `infra/roster-stack.ts` from 15 s to 20 s,
+> so a run that hits the 15-second soft cut-off can still answer cleanly. Then look at
+> supporting longer runs (more weeks, or regeneration after late leave over a long published
+> run), possibly asynchronously, instead of inside one API request (API Gateway's HTTP API
+> stops any request at about 30 seconds).
 
 ## Publishing and the 12-hour lock
 
