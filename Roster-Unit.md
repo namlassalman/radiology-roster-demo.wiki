@@ -13,8 +13,8 @@ rosters table and reads doctors, duties, approved leave and rules through the ta
 |---|---|
 | Functional Design | Approved |
 | NFR Requirements | Approved |
-| NFR Design | Waiting for approval |
-| Infrastructure Design | Not started |
+| NFR Design | Approved |
+| Infrastructure Design | In progress |
 | Code Generation | Not started |
 
 ## Landing conditions (need the integration lead)
