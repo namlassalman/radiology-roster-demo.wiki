@@ -17,8 +17,8 @@ Who builds what comes from `unit_split.md` in the repository. Status as of 2026-
 |---|---|---|---|---|
 | `u1-skeleton` Walking skeleton | Wafi | Delivery and architecture (integration lead) | Every shared file, the whole AWS stack, the page shell, seed and smoke scripts | ✅ Done, on `main` and deployed |
 | `u2-doctors` Doctors | Salman | Product | Add, edit, deactivate and activate doctors; list active doctors | 📦 Built and approved (38 tests pass); published for Wafi to land. See [[Doctors Unit]] |
-| `u3-duties` Duties | Wei Min | Quality | AM, PM and CALL duties by date and modality; cancel | 📦 Committed and published to its claim branch (`c22087e`); waiting for Wafi to land |
-| `u4-leave` Leave | Kenneth | SecOps | Request, approve, reject and cancel leave | 📦 Committed and published to its claim branch (`cb5f59e`); waiting for Wafi to land |
+| `u3-duties` Duties | Wei Min | Quality | AM, PM and CALL duties by date and modality; cancel | 📦 Committed and published to its claim branch (`c22087e`); waiting for Wafi to land. See [[Duties Unit]] |
+| `u4-leave` Leave | Kenneth | SecOps | Request, approve, reject and cancel leave | 📦 Committed and published to its claim branch (`cb5f59e`); waiting for Wafi to land. See [[Leave Unit]] |
 | `u5-rules` Rules | Kelvin | Design | The six rule types, "can this doctor take this duty?", the rules panel | 🔨 Claimed, in progress in Kelvin's clone |
 | `u6-roster` Roster | Salman | Product | Generate, publish and regenerate the roster; gaps, coverage, the roster page | 🔨 Code built (83 tests pass), under review, then waiting for approval. Lands only after the Lambda timeout is raised to 20 s. See [[Roster Unit]] |
 
@@ -38,7 +38,7 @@ A user in neither group gets 403. A call with no sign-in token gets 401.
 
 - [[Architecture]]: how the app is put together on AWS, and the shared parts
 - [[Units and Delivery]]: the six Units, who builds what, and the order
-  - [[Doctors Unit]] and [[Roster Unit]]: design, code and landing details
+  - [[Doctors Unit]], [[Duties Unit]], [[Leave Unit]] and [[Roster Unit]]: design, code, review and landing details
 - [[API Reference]]: every `/api` route and who may call it
 - [[Rules and Roster Generation]]: the always-on checks, the six rule types, and how generation fills places
 - [[Getting Started]]: running and testing locally

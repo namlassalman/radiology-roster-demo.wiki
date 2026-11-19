@@ -4,6 +4,8 @@
 - [[Architecture]]
 - [[Units and Delivery]]
   - [[Doctors Unit]]
+  - [[Duties Unit]]
+  - [[Leave Unit]]
   - [[Roster Unit]]
 - [[API Reference]]
 - [[Rules and Roster Generation]]
