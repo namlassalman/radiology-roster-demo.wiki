@@ -10,6 +10,14 @@ gates, working in parallel clones, the AI's help, the design documents, landing 
 or testing on the demo site. Keep each point short. This is about how we worked, not about who
 got what wrong.
 
+## Summary
+
+**What Went Well.** Working as a co-located team, with AI-DLC guiding us and the agents through every phase, made collaboration and rapid prototyping work well, and the wiki kept everyone informed. Sharing decisions between people and agents beat working solo, and Change Requests were easy to make. Writing acceptance criteria and test questions before Inception gave quality a head start, leading to system tests, a UAT and an RPA run, plus a polished, branded interface. The integration lead's role in approving and landing changes, much like a capability manager's, held the parallel work together.
+
+**Even Better If.** Getting key stakeholders together to answer the Inception questions efficiently is the biggest real-world challenge, and is usually the integration lead or ICT Capability Manager's job. The AI took many hours and tokens on Inception and roster generation; a working prototype on day 1 and more teaching, rather than just answers, would help. Quality should start earlier with richer example data, rather than being a check at the end while waiting for Units to be claimed. Most of us are used to working alone with Git and Claude Code, so we need practice coordinating as a team with the agents at the same time.
+
+## Team rows
+
 | Name | What Went Well | Even Better If |
 |---|---|---|
 | Wafi (Delivery and architecture, integration lead) | 1. Team communication is still important with or without AI. | 1. Need to learn more about AI in the context of team coordination.<br>2. AI could have been better at teaching us and not just "giving us the answers". |
