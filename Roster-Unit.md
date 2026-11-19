@@ -15,7 +15,7 @@ rosters table and reads doctors, duties, approved leave and rules through the ta
 | NFR Requirements | Approved |
 | NFR Design | Approved |
 | Infrastructure Design | Approved |
-| Code Generation | In progress |
+| Code Generation | Code plan waiting for approval |
 
 ## Landing conditions (need the integration lead)
 
