@@ -14,7 +14,7 @@ table helpers.
 | NFR Requirements | Approved |
 | NFR Design | Approved |
 | Infrastructure Design | Approved |
-| Code Generation | Built and reviewed; waiting for approval |
+| Code Generation | Approved; next: commit, publish, then the lead lands it |
 
 ## Code
 

@@ -19,7 +19,7 @@ Every feature Unit depends only on the skeleton.
 | Unit | Status |
 |---|---|
 | `u1-skeleton` | Done: built, checked and approved |
-| `u2-doctors` | Code built and reviewed (38 tests pass); waiting for approval, then publish and landing (see [[Doctors Unit]]) |
+| `u2-doctors` | Code approved (38 tests pass); next: publish, then the lead lands it (see [[Doctors Unit]]) |
 | `u6-roster` | All design stages approved; code plan waiting for approval; lands only after the lead's 20 s Lambda timeout (see [[Roster Unit]]) |
 | `u3-duties`, `u4-leave`, `u5-rules` | Claimed and worked in other clones; status not tracked here |
 
