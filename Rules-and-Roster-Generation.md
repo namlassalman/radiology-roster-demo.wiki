@@ -72,7 +72,10 @@ an 8-week run (20 doctors, about 200 duties). A run that reaches 15 seconds is s
 is written, and the coordinator is asked to generate fewer weeks.
 
 > **#TODO (dev lead):** raise the Lambda timeout in `infra/roster-stack.ts` from 15 s to 20 s,
-> so a run that hits the 15-second soft cut-off can still answer cleanly. Then look at
+> so a run that hits the 15-second soft cut-off can still answer cleanly. **This is a
+> condition for landing u6-roster.** Also add the cut-off response to contract C9 for
+> `POST /roster/generate` (and for the late-leave follow-up): 409 `conflict`, "Generation took
+> longer than 15 seconds; generate fewer weeks". Then look at
 > supporting longer runs (more weeks, or regeneration after late leave over a long published
 > run), possibly asynchronously, instead of inside one API request (API Gateway's HTTP API
 > stops any request at about 30 seconds).
