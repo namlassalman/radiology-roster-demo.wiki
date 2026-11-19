@@ -26,9 +26,10 @@ Every non-2xx response has the body `{error, message, details}`:
 | `POST /doctors` | coord | Add. The id is the doctor's Cognito username. 409 if it exists |
 | `PUT /doctors/{id}` | coord | Edit name, grade, modalities, maxHoursPerWeek. 404 if unknown |
 | `POST /doctors/{id}/deactivate` | coord | Sets `active=false`. 404 if unknown |
+| `POST /doctors/{id}/activate` | coord | Sets `active=true`. 404 if unknown. Added by the doctors design |
 
-The doctors Functional Design (awaiting approval) also proposes `POST /doctors/{id}/activate`,
-and a 403 for a doctor who passes `?all=true`.
+The approved doctors design also refuses `?all=true` from a doctor (403) and a bad `all`
+value (400). See [[Doctors Unit]]. The integration lead still needs to add these to contract C5.
 
 ## Duties (`u3-duties`)
 
