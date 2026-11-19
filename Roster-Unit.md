@@ -17,7 +17,8 @@ rosters table and reads doctors, duties, approved leave and rules through the ta
 | Infrastructure Design | Approved |
 | Code Generation | Approved (83 tests pass) |
 | Unit landing checks | Passed: 83 roster tests (~3 s), full suite 206 (~9 s), `tsc`, ESLint, Prettier |
-| Commit and publish | Next: commit, `aidlc unit publish u6-roster` |
+| Commit and publish | Done: commit `56fdc02`, published as candidate `ce6c7d4` (generation 1) on `claim/e52f7496/u6-roster` |
+| Pin, gate and land | Next, by the integration lead (check both landing conditions first) |
 | Build and Test (whole project) | After the lead lands the Unit on `main` |
 
 ## Landing conditions (need the integration lead)
