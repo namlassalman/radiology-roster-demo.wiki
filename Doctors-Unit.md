@@ -14,7 +14,7 @@ table helpers.
 | NFR Requirements | Approved |
 | NFR Design | Approved |
 | Infrastructure Design | Approved |
-| Code Generation | Approved; next: commit, publish, then the lead lands it |
+| Code Generation | Approved and published to `claim/e52f7496/u2-doctors`; waiting for the lead to land it |
 
 ## Code
 
