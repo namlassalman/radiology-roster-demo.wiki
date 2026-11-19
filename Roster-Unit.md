@@ -16,7 +16,9 @@ rosters table and reads doctors, duties, approved leave and rules through the ta
 | NFR Design | Approved |
 | Infrastructure Design | Approved |
 | Code Generation | Approved (83 tests pass) |
-| Build and Test | In progress |
+| Unit landing checks | Passed: 83 roster tests (~3 s), full suite 206 (~9 s), `tsc`, ESLint, Prettier |
+| Commit and publish | Next: commit, `aidlc unit publish u6-roster` |
+| Build and Test (whole project) | After the lead lands the Unit on `main` |
 
 ## Landing conditions (need the integration lead)
 
