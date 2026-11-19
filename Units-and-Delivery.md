@@ -14,6 +14,14 @@ the same time, one person each, in their own clone.
 
 Every feature Unit depends only on the skeleton.
 
+## Status
+
+| Unit | Status |
+|---|---|
+| `u1-skeleton` | Done: built, checked and approved |
+| `u2-doctors` | In design: Functional Design and NFR Requirements approved, NFR Design waiting for approval (see [[Doctors Unit]]) |
+| `u3-duties`, `u4-leave`, `u5-rules`, `u6-roster` | Claimed and worked in other clones; status not tracked here |
+
 ## Order (the Bolt plan)
 
 1. **Bolt 1, walking skeleton.** Built, landed and deployed by the integration lead before any feature Unit is claimed. Done.
